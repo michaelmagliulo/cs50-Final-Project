@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+    <form action="/register" method="post">
+        <input type="text" name="username" placeholder="username"">
+        <input type="password" name="password" placeholder="password"  id="pass1" onkeyup="checkPass(); return false;" >
+        <input type="password" name="confirmation" placeholder="confirm password"  id="pass2" onkeyup="checkPass(); return false;">
+        <select type="boroug" name="borough" placeholder="select borough">
+            <option value="Bronx">Bronx</option>
+            <option value="Brooklyn">Brooklyn</option>
+            <option value="Manhattan">Manhattan</option>
+            <option value="Queens">Queens</option>
+        </select>
+        <div id="error-nwl"></div>
+        <br>
+        <button class="btn btn-primary" type="submit">Register</button>
+
+
+    </form>
+
+<script>
+function checkPass()
+{
+    var pass1 = document.getElementById('pass1');
+    var pass2 = document.getElementById('pass2');
+    var message = document.getElementById('error-nwl');
+    var goodColor = "#66cc66";
+    var badColor = "#ff6666";
+
+    if(pass1.value.length > 5)
+    {
+        pass1.style.backgroundColor = goodColor;
+        message.style.color = goodColor;
+        message.innerHTML = "character/digit length is ok"
+    }
+    else
+    {
+        pass1.style.backgroundColor = badColor;
+        message.style.color = badColor;
+        message.innerHTML = " Hello. Your password must be at least 6 characters or digits."
+        return;
+    }
+
+    if(pass1.value == pass2.value)
+    {
+        pass2.style.backgroundColor = goodColor;
+        message.style.color = goodColor;
+        message.innerHTML = "ok!"
+    }
+	else
+    {
+        pass2.style.backgroundColor = badColor;
+        message.style.color = badColor;
+        message.innerHTML = " These passwords don't match"
+    }
+}
+</script>
+{% endblock %}

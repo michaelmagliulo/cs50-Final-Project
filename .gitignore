@@ -1,0 +1,17 @@
+.env
+*.pyc
+__pycache__/
+.DS_Store
+
+# Flask session/cache files
+flask_session/
+
+# Local virtual environments
+.venv/
+venv/
+env/
+
+# Local-only database copies
+*.db-journal
+*.sqlite
+*.sqlite3

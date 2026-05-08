@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    TCC
+{% endblock %}
+
+{% block main %}
+<h1>TCC</h1>
+    <form action="/tcc" method="post">
+        <div class="form-group">
+            <input autocomplete="off" autofocus class="form-control" name="date" placeholder="date" type="date">
+            <input autocomplete="off" autofocus class="form-control" name="staff" placeholder="# of Staff" type="number" min="0">
+            <input autocomplete="off" autofocus class="form-control" name="duty" placeholder="# of Staff Reporting for Duty" type="number" min="0" size="50">
+            <input autocomplete="off" autofocus class="form-control" name="enc" placeholder="# of Patient Encounters" type="number" min="0">
+            <input autocomplete="off" autofocus class="form-control" name="enr" placeholder="# of Enrollments" type="number" min="0">
+        </div>
+        <button class="btn btn-primary" type="submit">Submit</button>
+    </form>
+{% endblock %}

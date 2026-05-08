@@ -1,0 +1,127 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Borough Data
+{% endblock %}
+
+{% block main %}
+<div class = "col-md-6 offset-md-3">
+    <h2>OES Enrollment Productivity</h2>
+    <canvas id="myChart" width="200" height="150"></canvas>
+</div>
+
+<h1>Current Outreach Data</h1>
+<!--<table class="row justify-content-center"> -->
+<table class="table table-hover">
+    <thread>
+        <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Staff</th>
+            <th scope="col">On_Duty</th>
+            <th scope="col">Enc</th>
+            <th scope="col">Enr</th>
+            <th scope="col">Role</th>
+        </tr>
+    </thread>
+    <tbody>
+        {% for row in outreachData %}
+            <tr>
+                <td scope="row">{{ row["date"] }}</td>
+                <td>{{ row["staff"] }}</td>
+                <td>{{ row["duty"] }}</td>
+                <td>{{ row["enc"] }}</td>
+                <td>{{ row["enr"] }}</td>
+                <td>{{ row["role"] }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+<h1>Current CC Data</h1>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Referred</th>
+            <th>Without Enc</th>
+            <th>Two Plus</th>
+            <th>Without Notes</th>
+            <th>Assessment Submitted</th>
+            <th>hcbs Referral Made</th>
+            <th>h9 Conversion</th>
+            <th>SDE_RCA_Enrollments</th>
+            <th>Role</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in ccData %}
+            <tr>
+                <td>{{ row["date"] }}</td>
+                <td>{{ row["referred"] }}</td>
+                <td>{{ row["withoutenc"] }}</td>
+                <td>{{ row["twoplus"] }}</td>
+                <td>{{ row["withoutnotes"] }}</td>
+                <td>{{ row["assessmentsubmitted"] }}</td>
+                <td>{{ row["hcbsreferralmade"] }}</td>
+                <td>{{ row["h9conversion"] }}</td>
+                <td>{{ row["sde_rca_enrollments"] }}</td>
+                <td>{{ row["role"] }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+<script>
+var ctx = document.getElementById('myChart').getContext('2d');
+var myChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: [
+            {% for date in dates %}
+                "{{ date }}",
+            {% endfor %}
+            ],
+
+        datasets: [{
+            fill: false,
+            label: 'Enrollments/Day',
+            data: [
+            {% for enr in enrs %}
+                {{ enr }},
+            {% endfor %}
+            ],
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.2)',
+                'rgba(54, 162, 235, 0.2)',
+                'rgba(255, 206, 86, 0.2)',
+                'rgba(75, 192, 192, 0.2)',
+                'rgba(153, 102, 255, 0.2)',
+                'rgba(255, 159, 64, 0.2)'
+            ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)',
+                'rgba(255, 159, 64, 1)'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        scales: {
+            yAxes: [{
+                ticks: {
+                    beginAtZero: true
+                }
+            }]
+        }
+    }
+});
+</script>
+
+
+{% endblock %}
